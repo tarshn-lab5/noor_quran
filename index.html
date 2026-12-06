@@ -1,227 +1,104 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نُور القرآن - مصحف وأذكار وأطفال</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روزنامة - قرآن وأذكار ومواقيت</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma;background:#fdfbf5;color:#1a2a1a}
-header{background:#0b3d2e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
-nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:58px;z-index:9}
-nav button{white-space:nowrap;border:1px solid #0b3d2e;background:#fff;color:#0b3d2e;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700}
-nav button.active,nav button:hover{background:#0b3d2e;color:#fff}
-main{max-width:900px;margin:auto;padding:14px}
-.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-h2{margin:0 0 8px}h3{margin:12px 0 6px}
-.mushaf{font-family:"Amiri",serif;font-size:26px;line-height:2.2;text-align:justify;background:#fff8e1;border:2px solid #c9a227;border-radius:14px;padding:18px}
-.ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border:1.5px solid #0b3d2e;border-radius:50%;font-size:14px;margin:0 4px;background:#fff}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-select,input,button{padding:10px;border-radius:10px;border:1px solid #ddd;font-family:inherit}
-button.primary{background:#0b3d2e;color:#fff;border-color:#0b3d2e;font-weight:800;cursor:pointer}
-button.ghost{background:#fff;cursor:pointer}
-audio{width:100%} .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden} .progress i{display:block;height:100%;background:#0b3d2e;width:0%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{padding:14px;text-align:right;background:#f7f3e6;border:1px solid #eee;border-radius:12px;cursor:pointer}
-.wudu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wudu div{background:#eef7f0;border-radius:14px;padding:12px;text-align:center}.wudu b{font-size:38px;display:block}
-.story{line-height:2;background:#fff;border-right:4px solid #c9a227;padding:12px;border-radius:10px;margin-bottom:12px}
-.azkar p{line-height:2;background:#f8f8f8;padding:10px;border-radius:10px}
-.small{color:#666;font-size:13px}.hidden{display:none}
-@media(max-width:600px){.grid,.wudu{grid-template-columns:1fr}.mushaf{font-size:22px}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma;background:#f4f6f4}
+.top{background:linear-gradient(135deg,#0b3d2e,#14966b);color:#fff;padding:16px 14px 20px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0;opacity:.9;font-size:13px}
+.pray{display:flex;gap:8px;overflow:auto;margin-top:12px}.pray div{background:rgba(255,255,255,.15);border-radius:14px;padding:10px;min-width:78px;text-align:center}.pray div.active{background:#fff;color:#0b3d2e;font-weight:800}.pray b{display:block;font-size:15px}.pray span{font-size:12px}
+.search{margin:12px;background:#fff;border-radius:999px;padding:12px 16px;color:#888;display:flex;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 12px}.grid div{background:#fff;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}.grid b{font-size:28px;display:block}.grid span{font-size:12px;font-weight:700}
+.sec{padding:12px}.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.mushaf{font-family:serif;font-size:26px;line-height:2.15;text-align:justify;background:#fff8e1;padding:16px;border-radius:14px}
+.ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border:1.5px solid #0b3d2e;border-radius:50%;font-size:13px;margin:0 3px}
+button{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-family:inherit}button.primary{background:#0b3d2e;color:#fff;border-color:#0b3d2e;font-weight:800}
+audio{width:100%}select,input{padding:10px;border-radius:10px;border:1px solid #ddd;font-family:inherit;width:100%;margin-bottom:8px}
+.hidden{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sebha{font-size:70px;text-align:center;cursor:pointer;user-select:none}.sebha:active{transform:scale(.95)}
+.story{line-height:2;background:#f8f8f8;padding:12px;border-radius:12px;margin-bottom:10px}
+.qibla{font-size:80px;text-align:center}
+@media(max-width:500px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>🕌 نُور القرآن</h1><p>قراءة وتلاوة وحفظ وأطفال - المصحف 604 صفحة</p></header>
-<nav id="nav">
-<button data-t="mushaf" class="active">📖 المصحف - صفحات</button>
-<button data-t="tilawa">🎧 التلاوة</button>
-<button data-t="kids">👶 نُور الصغار</button>
-<button data-t="azkar">🤲 الأذكار</button>
-<button data-t="stories">📚 قصص</button>
-</nav>
-<main>
-<!-- 1 MUSHAF 604 PAGES -->
-<section id="mushaf">
-<div class="card"><h2>المصحف الشريف - 604 صفحة مثل المصحف تماما</h2>
-<p class="small">كل صفحة فيها آياتها كاملة زي المصحف. قلب بالصفحة مش بالسورة.</p>
-<div class="controls">
-<button class="ghost" onclick="changePage(-1)">⬅ صفحة قبل</button>
-<span>صفحة <b id="pageNo">1</b> / 604</span>
-<button class="ghost" onclick="changePage(1)">صفحة بعد ➡</button>
-<input type="number" id="goPage" min="1" max="604" placeholder="روح لصفحة..." style="width:130px">
-<button class="primary" onclick="goToPage()">اذهب</button>
+<div id="home">
+<div class="top">
+<h1>🕌 الروزنامة</h1><p id="dateLine">الخانكة - مصر</p><p id="hijriLine">جارٍ تحميل التاريخ...</p>
+<p style="margin-top:10px">الصلاة القادمة: <b id="nextPray">...</b> <span id="nextTime"></span></p>
+<div class="pray" id="prayTimes"></div>
 </div>
-<div id="pageContent" class="mushaf">جارٍ تحميل صفحة المصحف...</div>
-<div class="controls"><button class="ghost" onclick="changePage(-1)">⬅ السابق</button><button class="primary" onclick="changePage(1)">الصفحة التالية ➡</button></div>
+<div class="search">🔍 ابحث في القرآن والأذكار...</div>
+<div class="grid">
+<div onclick="openSec('quran')"><b>📖</b><span>القرآن الكريم</span></div>
+<div onclick="openSec('azkar')"><b>📿</b><span>الأذكار</span></div>
+<div onclick="openSec('hadith')"><b>📚</b><span>أحاديث</span></div>
+<div onclick="openSec('sebha')"><b>📿</b><span>السبحة</span></div>
+<div onclick="openSec('qibla')"><b>🧭</b><span>القبلة</span></div>
+<div onclick="openSec('pray')"><b>🕌</b><span>مواقيت الصلاة</span></div>
+<div onclick="openSec('kids')"><b>👶</b><span>أطفال</span></div>
+<div onclick="openSec('stories')"><b>🌙</b><span>قصص</span></div>
 </div>
-</section>
-
-<!-- 2 TILAWA FULL SURAH -->
-<section id="tilawa" class="hidden">
-<div class="card"><h2>التلاوة - السورة كاملة بدون تقطيع</h2>
-<div class="controls">
-<select id="surahSel"></select>
-<select id="reciterSel">
-<option value="ar.alafasy">مشاري العفاسي</option>
-<option value="ar.abdulbasitmurattal">عبد الباسط</option>
-<option value="ar.husary">الحصري</option>
-<option value="ar.aymanswoaid">أيمن سويد</option>
-</select>
-<button class="primary" onclick="playFullSurah()">▶ تشغيل السورة كاملة</button>
-<button class="ghost" onclick="downloadSurah()">⬇ تحميل السورة كلها</button>
+<div class="sec">
+<div class="card"><h3>📖 ورد اليوم</h3><p>سورة الفاتحة - اقرأها وابدأ يومك ببركة</p><button class="primary" onclick="openSec('quran')">ابدأ القراءة</button></div>
+<div class="card"><h3>🤲 ذكر اليوم</h3><p>سبحان الله وبحمده، سبحان الله العظيم</p><button onclick="openSec('azkar')">كل الأذكار</button></div>
+<div class="card"><h3>📚 حديث اليوم</h3><p>قال رسول الله ﷺ: "خيركم من تعلم القرآن وعلمه"</p></div>
 </div>
-<p>السورة: <b id="surahName">الفاتحة</b> | المدة الكلية: <b id="totalDur">--:--</b> | الوقت: <span id="curTime">00:00</span></p>
-<div class="progress"><i id="prog"></i></div>
-<audio id="audio" controls preload="metadata"></audio>
-<p class="small">الصوت هنا ملف واحد للسورة كلها، مش آية آية. عشان كده مش هيقف في النص.</p>
-<div id="surahText" class="mushaf"></div>
 </div>
-</section>
 
-<!-- 3 KIDS -->
-<section id="kids" class="hidden">
-<div class="card"><h2>🧒 نُور الصغار - الوضوء خطوة خطوة</h2>
-<p class="small">صور ثابتة وواضحة، مش روابط بتتكسر.</p>
-<div class="wudu" id="wuduBox"></div></div>
-<div class="card"><h2>🕌 تعليم الصلاة للأطفال</h2>
-<div id="salahKids"></div></div>
-</section>
+<!-- QURAN LIKE ROZNAMA - NO 604 TEXT, JUST FLIP -->
+<div id="quran" class="hidden sec">
+<button onclick="back()">⬅ رجوع</button>
+<h2>القرآن الكريم</h2>
+<div class="row"><select id="surahSel"></select><select id="reciterSel"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdulbasitmurattal">عبد الباسط</option><option value="ar.husary">الحصري</option></select></div>
+<div class="row"><button class="primary" onclick="playSurah()">▶ تشغيل</button><button onclick="downloadSurah()">⬇ تحميل السورة</button><button onclick="changePage(-1)">⬅</button><span id="pageLabel"></span><button onclick="changePage(1)">➡</button></div>
+<audio id="audio" controls style="margin:10px 0"></audio>
+<div id="pageContent" class="mushaf">جارٍ التحميل...</div>
+<div class="row" style="margin-top:10px"><button onclick="changePage(-1)">⬅ السابق</button><button class="primary" onclick="changePage(1)">التالي ➡</button></div>
+</div>
 
-<!-- 4 AZKAR FULL -->
-<section id="azkar" class="hidden">
-<div class="card azkar"><h2>أذكار الصباح والمساء - كاملة</h2>
-<select id="azkarType" onchange="renderAzkar()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة - كاملة</option><option value="sleep">أذكار النوم</option></select>
-<div id="azkarList"></div></div>
-</section>
+<div id="azkar" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>الأذكار</h2><select id="azkarType" onchange="renderAzkar()"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="after">أذكار بعد الصلاة</option><option value="sleep">أذكار النوم</option></select><div id="azkarList"></div></div>
 
-<!-- STORIES -->
-<section id="stories" class="hidden"><div class="card"><h2>قصص الأنبياء للأطفال - كل قصة 10 سطور + آية</h2><div id="storiesList"></div></div></section>
-</main>
+<div id="hadith" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>أحاديث نبوية</h2><div id="hadithList"></div></div>
+<div id="sebha" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>السبحة الإلكترونية</h2><div class="card" style="text-align:center"><select id="zekrSel" onchange="resetSebha()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option></select><div class="sebha" onclick="countSebha()">📿</div><h1 id="sebhaCount" style="font-size:60px;margin:0">0</h1><p id="sebhaZekr">سبحان الله</p><button onclick="resetSebha()">تصفير</button></div></div>
+<div id="qibla" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>اتجاه القبلة</h2><div class="card"><div class="qibla">🧭</div><p style="text-align:center">اتجاه القبلة من الخانكة: <b>135° جنوب شرق</b><br>ضع هاتفك على سطح مستوٍ واتجه للسهم</p></div></div>
+<div id="pray" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>مواقيت الصلاة - الخانكة</h2><div id="prayFull"></div></div>
+<div id="kids" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>نُور الصغار</h2><div class="card"><h3>الوضوء</h3><div id="wuduBox"></div></div><div class="card"><h3>الصلاة للأطفال</h3><p>✅ نقف ونقول الله أكبر<br>✅ نقرأ الفاتحة<br>✅ نركع ونقول سبحان ربي العظيم<br>✅ نسجد ونقول سبحان ربي الأعلى<br>✅ نتشهد ونسلم</p></div></div>
+<div id="stories" class="hidden sec"><button onclick="back()">⬅ رجوع</button><h2>قصص الأنبياء</h2><div id="storiesList"></div></div>
+
 <script>
-const nav=document.querySelectorAll('#nav button');
-nav.forEach(b=>b.onclick=()=>{nav.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(b.dataset.t).classList.remove('hidden')});
-
-// 1 - MUSHAF PAGES 604 - API: page/1 to 604
-let curPage=1;
-async function loadPage(p){
- curPage=Math.max(1,Math.min(604,p)); document.getElementById('pageNo').textContent=curPage;
- const el=document.getElementById('pageContent'); el.innerHTML='جارٍ التحميل...';
+function openSec(id){document.getElementById('home').classList.add('hidden');document.querySelectorAll('.sec').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function back(){document.querySelectorAll('.sec').forEach(s=>s.classList.add('hidden'));document.getElementById('home').classList.remove('hidden')}
+// Prayer Times Al-Khanka - Aladhan API
+async function loadPray(){
  try{
-  const r=await fetch(`https://api.alquran.cloud/v1/page/${curPage}/quran-uthmani`);
-  const j=await r.json();
-  let html=`<div style="text-align:center;font-weight:800;margin-bottom:10px">صفحة ${curPage} من 604</div>`;
-  j.data.ayahs.forEach(a=>{
-    // بداية سورة
-    if(a.numberInSurah===1 && a.surah.number!==1 && a.surah.number!==9) html+=`<div style="text-align:center;background:#0b3d2e;color:#fff;padding:8px;border-radius:10px;margin:8px 0">سورة ${a.surah.name} - ${a.surah.englishName}</div><div style="text-align:center;font-size:22px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
-    html+=`${a.text} <span class="ayah-num">${a.numberInSurah}</span> `;
-  });
-  el.innerHTML=html;
- }catch(e){el.innerHTML='تعذر تحميل الصفحة، جرب تاني. تأكد من النت.'}
-}
-function changePage(d){loadPage(curPage+d);window.scrollTo({top:0,behavior:'smooth'})}
-function goToPage(){loadPage(parseInt(document.getElementById('goPage').value)||1)}
-loadPage(1);
-
-// 2 - TILAWA FULL SURAH + TOTAL DURATION + DOWNLOAD FULL SURAH
-const surahs=[];
-async function loadSurahs(){
- const r=await fetch('https://api.alquran.cloud/v1/surah'); const j=await r.json();
- const sel=document.getElementById('surahSel'); j.data.forEach(s=>{surahs.push(s); const o=document.createElement('option'); o.value=s.number; o.textContent=`${s.number} - ${s.name}`; sel.appendChild(o);});
- loadSurahText(1);
-}
-function playFullSurah(){
- const sNum=document.getElementById('surahSel').value; const rec=document.getElementById('reciterSel').value;
- const audio=document.getElementById('audio');
- // ملف واحد للسورة كلها من CDN - مش آية آية
- audio.src=`https://cdn.islamic.network/quran/audio-surah/128/${rec}/${sNum}.mp3`;
- audio.play();
- document.getElementById('surahName').textContent=surahs.find(s=>s.number==sNum)?.name||'';
- loadSurahText(sNum);
- audio.onloadedmetadata=()=>{document.getElementById('totalDur').textContent=fmt(audio.duration)};
- audio.ontimeupdate=()=>{document.getElementById('curTime').textContent=fmt(audio.currentTime); document.getElementById('prog').style.width=(audio.currentTime/audio.duration*100)+'%'; if(audio.duration) document.getElementById('totalDur').textContent=fmt(audio.duration);};
-}
-function fmt(s){if(!s||isNaN(s))return'--:--'; s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-async function loadSurahText(n){
- const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`); const j=await r.json();
- document.getElementById('surahText').innerHTML=j.data.ayahs.map(a=>`${a.text} <span class="ayah-num">${a.numberInSurah}</span>`).join(' ');
-}
-async function downloadSurah(){
- const sNum=document.getElementById('surahSel').value; const rec=document.getElementById('reciterSel').value;
- const name=surahs.find(s=>s.number==sNum)?.englishName||sNum;
- const btn=event.target; btn.textContent='جارٍ التحميل...';
- try{
-  const res=await fetch(`https://cdn.islamic.network/quran/audio-surah/128/${rec}/${sNum}.mp3`);
-  const blob=await res.blob(); const url=URL.createObjectURL(blob);
-  const a=document.createElement('a'); a.href=url; a.download=`surah-${sNum}-${name}.mp3`; a.click(); URL.revokeObjectURL(url);
- }catch(e){alert('حاول تاني، النت ضعيف')}
- btn.textContent='⬇ تحميل السورة كلها';
-}
-loadSurahs();
-
-// 3 - WUDU FIXED ICONS - NO BROKEN IMAGES
-const wudu=[
-['🧼','1- غسل اليدين','نغسل إيدينا 3 مرات لحد الرسغ، وننضف بين صوابعنا كويس.'],
-['👄','2- المضمضة','نتمضمض 3 مرات، ندخل المية في بُقنا ونخرجها.'],
-['👃','3- الاستنشاق','نستنشق المية بأنفنا 3 مرات ونخرجها براحة.'],
-['😊','4- غسل الوجه','نغسل وشنا كله 3 مرات، من أول شعرنا لحد دقننا.'],
-['💪','5- غسل اليدين للمرفق','نغسل إيدنا اليمين لحد الكوع 3 مرات، وبعدين الشمال.'],
-['💧','6- مسح الرأس','نمسح راسنا بالمية مرة واحدة من قدام لورا.'],
-['👂','7- مسح الأذنين','نمسح ودانا من جوه وبره بالمية.'],
-['🦶','8- غسل القدمين','نغسل رجلنا اليمين لحد الكعب 3 مرات، وبعدين الشمال.']
-];
-document.getElementById('wuduBox').innerHTML=wudu.map(w=>`<div><b>${w[0]}</b><strong>${w[1]}</strong><p>${w[2]}</p></div>`).join('');
-document.getElementById('salahKids').innerHTML=['1- نقف ونقول الله أكبر','2- نقرأ الفاتحة وسورة صغيرة','3- نركع ونقول سبحان ربي العظيم 3 مرات','4- نقوم ونقول سمع الله لمن حمده','5- نسجد ونقول سبحان ربي الأعلى 3 مرات','6- نجلس ثم نسجد تاني','7- في الآخر نقول التشهد ونسلم'].map(s=>`<p>✅ ${s}</p>`).join('');
-
-// 4 - AZKAR FULL
-const AZKAR={
-morning:[
-['آية الكرسي - مرة واحدة','اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (كاملة في المصحف - سورة البقرة 255)','1'],
-['سورة الإخلاص - 3 مرات','قُلْ هُوَ اللَّهُ أَحَدٌ... كاملة','3'],
-['سورة الفلق - 3 مرات','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... كاملة','3'],
-['سورة الناس - 3 مرات','قُلْ أَعُوذُ بِرَبِّ النَّاسِ... كاملة','3'],
-['سيد الاستغفار','اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.','1'],
-['أصبحنا وأصبح الملك لله','أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],
-['سبحان الله وبحمده','سبحان الله وبحمده','100'],
-['لا إله إلا الله وحده لا شريك له','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','10'],
-],
-evening:[
-['آية الكرسي - مرة واحدة','اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...','1'],
-['سورة الإخلاص والفلق والناس - 3 مرات لكل سورة','تقرأ كل سورة 3 مرات كاملة.','3'],
-['أمسينا وأمسى الملك لله','أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له...','1'],
-['أعوذ بكلمات الله التامات','أعوذ بكلمات الله التامات من شر ما خلق.','3'],
-['بسم الله الذي لا يضر مع اسمه شيء','بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.','3'],
-['رضيت بالله ربا','رضيت بالله ربا، وبالإسلام دينا، وبمحمد صلى الله عليه وسلم نبيا.','3'],
-],
-after:[
-['أستغفر الله - 3 مرات','أستغفر الله، أستغفر الله، أستغفر الله.','3'],
-['اللهم أنت السلام','اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.','1'],
-['لا إله إلا الله وحده لا شريك له','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجد منك الجد.','1'],
-['سبحان الله - 33','سبحان الله','33'],
-['الحمد لله - 33','الحمد لله','33'],
-['الله أكبر - 33','الله أكبر','33'],
-['تمام المئة','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],
-['آية الكرسي','اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... تقرأ بعد كل صلاة.','1'],
-['المعوذات بعد الصلاة','سورة الإخلاص والفلق والناس مرة واحدة بعد كل صلاة، و3 مرات بعد الفجر والمغرب.','1'],
-],
-sleep:[
-['آية الكرسي','تقرأ قبل النوم.','1'],
-['سورة الملك','تقرأ سورة الملك كاملة قبل النوم.','1'],
-['باسمك اللهم أموت وأحيا','باسمك اللهم أموت وأحيا.','1'],
-['سبحان الله 33 والحمد لله 33 والله أكبر 34','تقال قبل النوم.','1'],
-]
-};
-function renderAzkar(){
- const t=document.getElementById('azkarType').value;
- document.getElementById('azkarList').innerHTML=AZKAR[t].map(a=>`<p><b>${a[0]}</b> - العدد: ${a[2]}<br>${a[1]}</p>`).join('');
-}
-renderAzkar();
-
-// 5 - STORIES 10 LINES + AYAH
-const stories=[
-{title:'قصة سيدنا نوح عليه السلام',ayah:'فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا - سورة نوح 10',text:`كان سيدنا نوح عليه السلام رجلا طيبا يحب الله كثيرا. وكان قومه يعبدون الأصنام ولا يسمعون كلام الله. ظل نوح يدعوهم إلى الله ليلا ونهارا، سنة ورا سنة. صبر عليهم 950 سنة وهو يدعوهم ولا يمل أبدا. لكن أكثرهم لم يؤمنوا وسخروا منه. فأمره الله أن يبني سفينة كبيرة جدا في وسط الصحراء. ضحك الناس منه وقالوا: سفينة في الصحراء؟! لكن نوح أطاع أمر الله. ولما جاء الطوفان، ركب المؤمنون السفينة ونجوا، وغرق الكافرون. وهكذا نتعلم أن من يطيع الله ينجيه الله دائما.`},
-{title:'قصة سيدنا إبراهيم والنار',ayah:'قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ - الأنبياء 69',text:`كان سيدنا إبراهيم عليه السلام شجاعا لا يخاف إلا الله. وكان قومه يعبدون الأصنام التي لا تنفع ولا تضر. حاول إبراهيم أن يفهمهم أن الله وحده هو الذي يستحق العبادة. كسر الأصنام ليثبت لهم أنها لا تقدر على حماية نفسها. غضب الملك وقومه جدا وقرروا أن يعاقبوه. جمعوا حطبا كثيرا وأشعلوا نارا عظيمة جدا. رموا إبراهيم في النار وهو يقول: حسبي الله ونعم الوكيل. فأمر الله النار أن تكون بردا وسلاما عليه. خرج إبراهيم من النار سليما لم يحترق. فعرف الناس أن الله قادر على كل شيء.`},
-{title:'قصة سيدنا يوسف عليه السلام',ayah:'إِنَّهُ مَنْ يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ - يوسف 90',text:`كان يوسف عليه السلام ولدا جميلا يحبه أبوه يعقوب حبا كبيرا. رأى في المنام أن الشمس والقمر وأحد عشر كوكبا يسجدون له. حسده إخوته وألقوه في بئر عميق وهم صغار. أخذه بعض المسافرين وباعوه في مصر. كبر يوسف في بيت العزيز وكان أمينا وصادقا. ظُلم ودخل السجن وهو بريء، لكنه صبر. فسر حلم الملك فأخرجه الملك وجعله وزيرا. وفي النهاية جاء إخوته وأبوه إلى مصر وسجدوا له. وتعلمنا أن الصبر والتقوى يجعل نهايتها جميلة دائما.`}
-];
-document.getElementById('storiesList').innerHTML=stories.map(s=>`<div class="story"><h3>${s.title}</h3><p>${s.text}</p><p><b>الآية التي تدل على القصة:</b> ${s.ayah}</p></div>`).join('');
+  const r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=El-Khanka&country=Egypt&method=5');const j=await r.json();const t=j.data.timings;const hij=j.data.date.hijri;
+  document.getElementById('hijriLine').textContent=`${j.data.date.gregorian.day} ${j.data.date.gregorian.month.en} ${j.data.date.gregorian.year} - ${hij.day} ${hij.month.ar} ${hij.year} هـ`;
+  const list=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
+  document.getElementById('prayTimes').innerHTML=list.map(x=>`<div><span>${x[0]}</span><b>${x[1].slice(0,5)}</b></div>`).join('');
+  document.getElementById('prayFull').innerHTML=list.map(x=>`<div class="card" style="display:flex;justify-content:space-between"><b>${x[0]}</b><b>${x[1].slice(0,5)}</b></div>`).join('');
+  const now=new Date();let next=list.find(x=>{const [h,m]=x[1].split(':');const d=new Date();d.setHours(h,m,0);return d>now})||list[0];
+  document.getElementById('nextPray').textContent=next[0];document.getElementById('nextTime').textContent=next[1].slice(0,5);
+ }catch(e){document.getElementById('prayTimes').innerHTML='تعذر تحميل المواقيت'}
+}loadPray();
+// Quran Pages - like Roznama flip, no 604 label
+let curPage=1;async function loadPage(p){curPage=Math.max(1,Math.min(604,p));const el=document.getElementById('pageContent');el.innerHTML='جارٍ التحميل...';document.getElementById('pageLabel').textContent='';try{const r=await fetch(`https://api.alquran.cloud/v1/page/${curPage}/quran-uthmani`);const j=await r.json();let html='';j.data.ayahs.forEach(a=>{if(a.numberInSurah===1&&a.surah.number!==1&&a.surah.number!==9)html+=`<div style="text-align:center;background:#0b3d2e;color:#fff;padding:8px;border-radius:10px;margin:8px 0">سورة ${a.surah.name}</div><div style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;html+=`${a.text} <span class="ayah-num">${a.numberInSurah}</span> `});el.innerHTML=html}catch(e){el.innerHTML='حاول تاني'}}function changePage(d){loadPage(curPage+d);window.scrollTo(0,0)}loadPage(1);
+// Surah list + audio full surah
+let surahs=[];async function loadSurahs(){const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();const sel=document.getElementById('surahSel');j.data.forEach(s=>{surahs.push(s);const o=document.createElement('option');o.value=s.number;o.textContent=s.name;sel.appendChild(o)})}loadSurahs();
+function playSurah(){const n=document.getElementById('surahSel').value;const rec=document.getElementById('reciterSel').value;const a=document.getElementById('audio');a.src=`https://cdn.islamic.network/quran/audio-surah/128/${rec}/${n}.mp3`;a.play()}
+async function downloadSurah(){const n=document.getElementById('surahSel').value;const rec=document.getElementById('reciterSel').value;const res=await fetch(`https://cdn.islamic.network/quran/audio-surah/128/${rec}/${n}.mp3`);const b=await res.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`surah-${n}.mp3`;a.click()}
+// Sebha
+let c=0;function countSebha(){c++;document.getElementById('sebhaCount').textContent=c;if(c%33===0)navigator.vibrate?.(100)}function resetSebha(){c=0;document.getElementById('sebhaCount').textContent=0;document.getElementById('sebhaZekr').textContent=document.getElementById('zekrSel').value}
+// Azkar
+const AZ={morning:[['آية الكرسي','اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...','1'],['الإخلاص والفلق والناس','تقرأ كل سورة 3 مرات كاملة','3'],['سيد الاستغفار','اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك...','1'],['أصبحنا وأصبح الملك لله','أصبحنا وأصبح الملك لله، والحمد لله...','1'],['سبحان الله وبحمده','سبحان الله وبحمده','100'],['لا إله إلا الله وحده لا شريك له','له الملك وله الحمد وهو على كل شيء قدير','10']],evening:[['آية الكرسي','اللَّهُ لَا إِلَهَ إِلَّا هُوَ...','1'],['الإخلاص والفلق والناس','3 مرات لكل سورة','3'],['أمسينا وأمسى الملك لله','أمسينا وأمسى الملك لله...','1'],['أعوذ بكلمات الله التامات','أعوذ بكلمات الله التامات من شر ما خلق','3'],['بسم الله الذي لا يضر مع اسمه شيء','بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء','3']],after:[['أستغفر الله','أستغفر الله (3 مرات)','3'],['اللهم أنت السلام','اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام','1'],['سبحان الله','سبحان الله','33'],['الحمد لله','الحمد لله','33'],['الله أكبر','الله أكبر','33'],['تمام المئة','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','1'],['آية الكرسي','تقرأ بعد كل صلاة','1']],sleep:[['آية الكرسي','قبل النوم','1'],['سورة الملك','تقرأ كاملة قبل النوم','1'],['باسمك اللهم أموت وأحيا','باسمك اللهم أموت وأحيا','1'],['سبحان الله 33 والحمد لله 33 والله أكبر 34','قبل النوم','1']]};
+function renderAzkar(){const t=document.getElementById('azkarType').value;document.getElementById('azkarList').innerHTML=AZ[t].map(a=>`<div class="card"><b>${a[0]}</b> - العدد: ${a[2]}<p style="line-height:2">${a[1]}</p></div>`).join('')}renderAzkar();
+// Hadith + Wudu + Stories
+document.getElementById('hadithList').innerHTML=['خيركم من تعلم القرآن وعلمه','الدين النصيحة','لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه','الطهور شطر الإيمان','الكلمة الطيبة صدقة'].map(h=>`<div class="card">قال رسول الله ﷺ: "${h}"</div>`).join('');
+const wudu=[['🧼','غسل اليدين','نغسل إيدينا 3 مرات'],['👄','المضمضة','نتمضمض 3 مرات'],['👃','الاستنشاق','نستنشق 3 مرات'],['😊','غسل الوجه','نغسل وشنا 3 مرات'],['💪','اليدين للمرفق','اليمين ثم الشمال 3 مرات'],['💧','مسح الرأس','نمسح راسنا مرة'],['👂','مسح الأذنين','نمسح ودانا'],['🦶','غسل القدمين','نغسل رجلنا للكعب 3 مرات']];
+document.getElementById('wuduBox').innerHTML=wudu.map(w=>`<p>${w[0]} <b>${w[1]}</b> - ${w[2]}</p>`).join('');
+const stories=[{t:'قصة نوح عليه السلام',a:'فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا - نوح 10',x:`كان سيدنا نوح رجلا طيبا يحب الله. وكان قومه يعبدون الأصنام ولا يسمعون كلام الله. ظل نوح يدعوهم ليلا ونهارا سنوات طويلة. صبر عليهم 950 سنة وهو يدعوهم ولا يمل. لكن أكثرهم لم يؤمنوا وسخروا منه. فأمره الله أن يبني سفينة كبيرة في الصحراء. ضحك الناس منه وقالوا سفينة في الصحراء؟! لكن نوح أطاع أمر الله. ولما جاء الطوفان ركب المؤمنون السفينة ونجوا. وغرق الكافرون. وهكذا نتعلم أن من يطيع الله ينجيه الله دائما.`},{t:'قصة إبراهيم والنار',a:'قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا - الأنبياء 69',x:`كان سيدنا إبراهيم شجاعا لا يخاف إلا الله. وكان قومه يعبدون الأصنام التي لا تنفع ولا تضر. حاول إبراهيم أن يفهمهم أن الله وحده يستحق العبادة. كسر الأصنام ليثبت لهم أنها لا تقدر على حماية نفسها. غضب الملك وقومه وقرروا أن يعاقبوه. جمعوا حطبا كثيرا وأشعلوا نارا عظيمة. رموا إبراهيم في النار وهو يقول حسبي الله ونعم الوكيل. فأمر الله النار أن تكون بردا وسلاما عليه. خرج إبراهيم سليما لم يحترق. فعرف الناس أن الله قادر على كل شيء.`}];
+document.getElementById('storiesList').innerHTML=stories.map(s=>`<div class="story"><h3>${s.t}</h3><p>${s.x}</p><p><b>الآية:</b> ${s.a}</p></div>`).join('');
 </script>
 </body>
 </html>
